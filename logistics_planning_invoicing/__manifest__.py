@@ -7,7 +7,7 @@
     ''',
     'author': 'Solvos',
     'license': 'LGPL-3',
-    'version': '17.0.1.0.1',
+    'version': '17.0.1.1.0',
     'category': 'stock',
     'website': 'https://github.com/solvosci/slv-logistics',
     'depends': [
@@ -22,6 +22,7 @@
         'views/res_config_settings_views.xml',
         'wizards/logistics_schedule_account_move_wizard_views.xml',
         'wizards/logistics_schedule_existing_account_move_wizard_views.xml',
+        'wizards/logistics_schedule_unlink_account_move_wizard_views.xml',
         'views/logistics_schedule_invoicing_menu.xml',
     ],
     'installable': True,

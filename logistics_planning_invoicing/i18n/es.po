@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 17.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-01-28 11:59+0000\n"
-"PO-Revision-Date: 2026-01-28 11:59+0000\n"
+"POT-Creation-Date: 2026-12-29 07:26+0000\n"
+"PO-Revision-Date: 2026-12-29 07:26+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -42,6 +42,11 @@ msgid "Add to Existing Invoice"
 msgstr "Añadir a factura existente"
 
 #. module: logistics_planning_invoicing
+#: model:ir.model.fields,field_description:logistics_planning_invoicing.field_logistics_schedule_unlink_account_move_wizard__account_move_ids
+msgid "Affected invoices"
+msgstr "Facturas afectadas"
+
+#. module: logistics_planning_invoicing
 #: model:ir.model.fields,field_description:logistics_planning_invoicing.field_account_move_line__agg_logistics_schedule_ids
 msgid "Aggregated logistics schedules"
 msgstr "Planificaciones logísticas agrupadas"
@@ -54,6 +59,7 @@ msgstr "Ref. proveedor"
 #. module: logistics_planning_invoicing
 #: model_terms:ir.ui.view,arch_db:logistics_planning_invoicing.view_logistics_schedule_account_move_wizard
 #: model_terms:ir.ui.view,arch_db:logistics_planning_invoicing.view_logistics_schedule_existing_account_move_wizard
+#: model_terms:ir.ui.view,arch_db:logistics_planning_invoicing.view_logistics_schedule_unlink_account_move_wizard
 msgid "Cancel"
 msgstr "Cancelar"
 
@@ -92,12 +98,14 @@ msgstr "Crear factura"
 #. module: logistics_planning_invoicing
 #: model:ir.model.fields,field_description:logistics_planning_invoicing.field_logistics_schedule_account_move_wizard__create_uid
 #: model:ir.model.fields,field_description:logistics_planning_invoicing.field_logistics_schedule_existing_account_move_wizard__create_uid
+#: model:ir.model.fields,field_description:logistics_planning_invoicing.field_logistics_schedule_unlink_account_move_wizard__create_uid
 msgid "Created by"
 msgstr "Creado por"
 
 #. module: logistics_planning_invoicing
 #: model:ir.model.fields,field_description:logistics_planning_invoicing.field_logistics_schedule_account_move_wizard__create_date
 #: model:ir.model.fields,field_description:logistics_planning_invoicing.field_logistics_schedule_existing_account_move_wizard__create_date
+#: model:ir.model.fields,field_description:logistics_planning_invoicing.field_logistics_schedule_unlink_account_move_wizard__create_date
 msgid "Created on"
 msgstr "Creado el"
 
@@ -132,6 +140,7 @@ msgstr "Producto por defecto en facturas para entradas marítimas"
 #. module: logistics_planning_invoicing
 #: model:ir.model.fields,field_description:logistics_planning_invoicing.field_res_company__ls_default_inv_o_og_product_id
 #: model:ir.model.fields,field_description:logistics_planning_invoicing.field_res_config_settings__ls_default_inv_o_og_product_id
+#: model_terms:ir.ui.view,arch_db:logistics_planning_invoicing.res_config_settings_view_form
 msgid "Default product in invoices for ocean-going outputs"
 msgstr "Producto por defecto en facturas para salidas marítimas"
 
@@ -143,6 +152,7 @@ msgstr "Deshabilitar facturas de planificaciones"
 #. module: logistics_planning_invoicing
 #: model:ir.model.fields,field_description:logistics_planning_invoicing.field_logistics_schedule_account_move_wizard__display_name
 #: model:ir.model.fields,field_description:logistics_planning_invoicing.field_logistics_schedule_existing_account_move_wizard__display_name
+#: model:ir.model.fields,field_description:logistics_planning_invoicing.field_logistics_schedule_unlink_account_move_wizard__display_name
 msgid "Display Name"
 msgstr "Nombre mostrado"
 
@@ -159,6 +169,7 @@ msgstr "Agrupar líneas"
 #. module: logistics_planning_invoicing
 #: model:ir.model.fields,field_description:logistics_planning_invoicing.field_logistics_schedule_account_move_wizard__id
 #: model:ir.model.fields,field_description:logistics_planning_invoicing.field_logistics_schedule_existing_account_move_wizard__id
+#: model:ir.model.fields,field_description:logistics_planning_invoicing.field_logistics_schedule_unlink_account_move_wizard__id
 msgid "ID"
 msgstr "Id."
 
@@ -241,12 +252,14 @@ msgstr "Apunte contable"
 #. module: logistics_planning_invoicing
 #: model:ir.model.fields,field_description:logistics_planning_invoicing.field_logistics_schedule_account_move_wizard__write_uid
 #: model:ir.model.fields,field_description:logistics_planning_invoicing.field_logistics_schedule_existing_account_move_wizard__write_uid
+#: model:ir.model.fields,field_description:logistics_planning_invoicing.field_logistics_schedule_unlink_account_move_wizard__write_uid
 msgid "Last Updated by"
 msgstr "Última actualización de"
 
 #. module: logistics_planning_invoicing
 #: model:ir.model.fields,field_description:logistics_planning_invoicing.field_logistics_schedule_account_move_wizard__write_date
 #: model:ir.model.fields,field_description:logistics_planning_invoicing.field_logistics_schedule_existing_account_move_wizard__write_date
+#: model:ir.model.fields,field_description:logistics_planning_invoicing.field_logistics_schedule_unlink_account_move_wizard__write_date
 msgid "Last Updated on"
 msgstr "Última Actualización en"
 
@@ -263,6 +276,7 @@ msgstr "Planificación logística"
 #: model:ir.model.fields,field_description:logistics_planning_invoicing.field_account_payment__logistics_schedule_ids
 #: model:ir.model.fields,field_description:logistics_planning_invoicing.field_logistics_schedule_account_move_wizard__logistics_schedule_ids
 #: model:ir.model.fields,field_description:logistics_planning_invoicing.field_logistics_schedule_existing_account_move_wizard__logistics_schedule_ids
+#: model:ir.model.fields,field_description:logistics_planning_invoicing.field_logistics_schedule_unlink_account_move_wizard__logistics_schedule_ids
 msgid "Logistics Schedule"
 msgstr "Planificaciones logísticas"
 
@@ -284,6 +298,11 @@ msgid "Logistics Schedule Create Invoice wizard"
 msgstr "Asistente para la creación de planificaciones logísticas"
 
 #. module: logistics_planning_invoicing
+#: model:ir.model,name:logistics_planning_invoicing.model_logistics_schedule_unlink_account_move_wizard
+msgid "Logistics Schedule Unlink from Invoice wizard"
+msgstr "Asistente para el desenganche de planificaciones logísticas"
+
+#. module: logistics_planning_invoicing
 #. odoo-python
 #: code:addons/logistics_planning_invoicing/models/logistics_schedule.py:0
 #, python-format
@@ -302,6 +321,7 @@ msgstr "Pr. Ped."
 
 #. module: logistics_planning_invoicing
 #: model_terms:ir.ui.view,arch_db:logistics_planning_invoicing.view_logistics_schedule_existing_account_move_wizard
+#: model_terms:ir.ui.view,arch_db:logistics_planning_invoicing.view_logistics_schedule_unlink_account_move_wizard
 msgid "Qty"
 msgstr "Cant."
 
@@ -312,11 +332,27 @@ msgid "Schedules Invoicing"
 msgstr "Facturación de planificaciones"
 
 #. module: logistics_planning_invoicing
+#: model_terms:ir.ui.view,arch_db:logistics_planning_invoicing.view_logistics_schedule_unlink_account_move_wizard
+msgid ""
+"The following schedules will be unlinked from their invoice lines.\n"
+"                        Done schedules will go back to ready."
+msgstr ""
+"Las siguientes planificaciones se desvincularán de sus líneas de factura.\n"
+"                        Las planificaciones hechas volverán a estar en curso."
+
+#. module: logistics_planning_invoicing
 #. odoo-python
 #: code:addons/logistics_planning_invoicing/models/logistics_schedule.py:0
 #, python-format
 msgid "There are %d schedule(s) already invoiced, please first unselect them"
 msgstr "Hay %d planificación(es) ya facturadas, por favor deselecciónelas primero"
+
+#. module: logistics_planning_invoicing
+#. odoo-python
+#: code:addons/logistics_planning_invoicing/models/logistics_schedule.py:0
+#, python-format
+msgid "There are %s schedule(s) not invoiced"
+msgstr "Hay %s planificación(es) sin facturas"
 
 #. module: logistics_planning_invoicing
 #. odoo-python
@@ -360,8 +396,12 @@ msgstr ""
 #. odoo-python
 #: code:addons/logistics_planning_invoicing/models/logistics_schedule.py:0
 #, python-format
-msgid "There are different carriers on the selected schedules or there is no carrier."
-msgstr "Hay diferentes transportistas en los horarios seleccionados o no hay ningún transportista."
+msgid ""
+"There are different carriers on the selected schedules or there is no "
+"carrier."
+msgstr ""
+"Hay diferentes transportistas en los horarios seleccionados o no hay ningún "
+"transportista."
 
 #. module: logistics_planning_invoicing
 #: model:ir.model.fields,field_description:logistics_planning_invoicing.field_account_incoterms__ls_sale_transport_type
@@ -370,18 +410,35 @@ msgstr "Tipo de transporte"
 
 #. module: logistics_planning_invoicing
 #: model_terms:ir.ui.view,arch_db:logistics_planning_invoicing.view_logistics_schedule_existing_account_move_wizard
+#: model_terms:ir.ui.view,arch_db:logistics_planning_invoicing.view_logistics_schedule_unlink_account_move_wizard
 msgid "Type"
 msgstr "Tipo"
 
 #. module: logistics_planning_invoicing
 #. odoo-python
 #: code:addons/logistics_planning_invoicing/models/logistics_schedule.py:0
+#: model_terms:ir.ui.view,arch_db:logistics_planning_invoicing.view_logistics_schedule_unlink_account_move_wizard
 #, python-format
-msgid "You cannot select multiple schedules with different carriers."
-msgstr "No se pueden seleccionar planificaciones con distintos transportistas."
+msgid "Unlink from Invoice"
+msgstr "Desenganchar factura"
+
+#. module: logistics_planning_invoicing
+#: model:ir.actions.server,name:logistics_planning_invoicing.action_logistics_schedule_unlink_invoice
+#: model_terms:ir.ui.view,arch_db:logistics_planning_invoicing.logistics_schedule_view_form
+msgid "Unlink from invoice"
+msgstr "Desenganchar factura"
 
 #. module: logistics_planning_invoicing
 #. odoo-python
+#: code:addons/logistics_planning_invoicing/models/logistics_schedule.py:0
+#, python-format
+msgid "You cannot select multiple schedules with different carriers."
+msgstr ""
+"No se pueden seleccionar planificaciones con distintos transportistas."
+
+#. module: logistics_planning_invoicing
+#. odoo-python
+#: code:addons/logistics_planning_invoicing/models/logistics_schedule.py:0
 #: code:addons/logistics_planning_invoicing/models/logistics_schedule.py:0
 #, python-format
 msgid "You need invoice user access to perform this action."
