@@ -21,6 +21,18 @@
         </field>
     </record>
 
+    <record id="action_logistics_schedule_unlink_invoice" model="ir.actions.server">
+        <field name="name">Unlink from invoice</field>
+        <field name="model_id" ref="model_logistics_schedule"/>
+        <field name="binding_model_id" ref="model_logistics_schedule"/>
+        <field name="binding_view_types">list</field>
+        <field name="groups_id" eval="[(4, ref('account.group_account_user'))]"/>
+        <field name="state">code</field>
+        <field name="code">
+            action = model.action_unlink_invoice_wizard()
+        </field>
+    </record>
+
     <record id="logistics_schedule_view_form" model="ir.ui.view">
         <field name="name">logistics.schedule.form</field>
         <field name="model">logistics.schedule</field>
@@ -40,6 +52,10 @@
                     icon="fa-pencil-square-o"
                     groups="account.group_account_user"
                 />
+                <button name="action_unlink_invoice_wizard"
+                    type="object" string="Unlink from invoice"
+                    invisible="not account_move_line_id"
+                    groups="account.group_account_user"/>
             </xpath>
             <xpath expr="//field[@name='transport_type']" position="before">
                 <field

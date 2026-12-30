@@ -1,7 +1,7 @@
 # © 2024 Solvos Consultoría Informática (<http://www.solvos.es>)
 # License LGPL-3.0 (https://www.gnu.org/licenses/lgpl-3.0.html)
 
-from odoo import models, fields, api, _
+from odoo import models, fields, api, Command, _
 from odoo.exceptions import ValidationError
 from odoo.tools import float_is_zero
 
@@ -171,6 +171,30 @@ class LogisticsSchedule(models.Model):
             'view_mode': 'form',
             'view_type': 'form',
             'res_id': new.id,
+            'target': 'new',
+            'type': 'ir.actions.act_window',
+        }
+
+    def action_unlink_invoice_wizard(self):
+        if (not self.env.user.has_group("account.group_account_user") and not self.env.user.has_group("account.group_account_manager")):
+            raise ValidationError(_('You need invoice user access to perform this action.'))
+
+        lg_ids_list = self.env.context.get("active_ids") or self.id
+        lg_ids = self.browse(lg_ids_list).filtered(lambda x: not x.account_move_line_id)
+
+        if lg_ids:
+            raise ValidationError(_(
+                "There are %s schedule(s) not invoiced"
+            ) % (len(lg_ids)))
+
+        wizard = self.env['logistics.schedule.unlink.account.move.wizard'].create({
+            'logistics_schedule_ids': [Command.set(self._context['active_ids'])],
+        })
+        return {
+            'name': _('Unlink from Invoice'),
+            'res_model': 'logistics.schedule.unlink.account.move.wizard',
+            'view_mode': 'form',
+            'res_id': wizard.id,
             'target': 'new',
             'type': 'ir.actions.act_window',
         }
